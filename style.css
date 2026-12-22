@@ -16,10 +16,10 @@
   --border:        #e2e8e5;
   --border-strong: #ccd6d1;
 
-  /* Crisp readable text */
-  --text:          #18221e;
-  --text-secondary:#4a5852;
-  --muted:         #697872;
+  /* Crisp readable text (high clarity on all monitors) */
+  --text:          #111916;
+  --text-secondary:#33403a;
+  --muted:         #4f5e58;
 
   /* Fresh calm emerald primary accent */
   --primary:       #168055;
@@ -74,9 +74,9 @@
   --border:        #28332f;
   --border-strong: #34433d;
 
-  --text:          #dce4e1;
-  --text-secondary:#a5b3ae;
-  --muted:         #80918b;
+  --text:          #edf2f0;
+  --text-secondary:#c4cfcb;
+  --muted:         #9ab0a8;
 
   --primary:       #34b882;
   --primary-hover: #47c993;
@@ -116,8 +116,6 @@
 }
 
 html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   overflow-y: scroll;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
@@ -338,9 +336,9 @@ body {
 .stat-card.high     .stat-icon { background: var(--high-bg); color: var(--high-fg); border-color: var(--high-border); }
 
 .stat-card .number {
-  font-size: 1.9rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -349,7 +347,7 @@ body {
 .stat-hint {
   display: block;
   margin-top: 6px;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--muted);
 }
 
@@ -402,11 +400,12 @@ body {
 }
 
 .tab-count {
-  font-size: 0.72rem;
-  padding: 1px 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 1px 7px;
   border-radius: 999px;
   background: var(--surface-alt);
-  color: var(--muted);
+  color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
 
@@ -840,9 +839,9 @@ textarea:focus-visible,
 .ticket-header {
   background: var(--surface-alt);
   border-bottom: 1px solid var(--border);
-  font-weight: 600;
-  color: var(--muted);
-  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -865,9 +864,9 @@ textarea:focus-visible,
 
 .ticket-id {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   color: var(--primary);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .ticket-main {
@@ -878,29 +877,29 @@ textarea:focus-visible,
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 2px;
+  margin-bottom: 3px;
   flex-wrap: wrap;
 }
 
 .ticket-title {
   font-weight: 600;
   color: var(--text);
-  font-size: 0.9rem;
+  font-size: 0.94rem;
 }
 
 .category-tag {
-  font-size: 0.69rem;
+  font-size: 0.74rem;
   font-weight: 500;
-  color: var(--muted);
+  color: var(--text-secondary);
   background: var(--surface-alt);
   border: 1px solid var(--border);
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: 6px;
   text-transform: capitalize;
 }
 
 .ticket-desc {
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -909,7 +908,7 @@ textarea:focus-visible,
 
 .requester-cell {
   color: var(--text-secondary);
-  font-size: 0.84rem;
+  font-size: 0.87rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -918,10 +917,10 @@ textarea:focus-visible,
 /* ── Badges ────────────────────────────────────────── */
 .priority,
 .status {
-  padding: 3px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
-  font-size: 0.74rem;
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 6px;
