@@ -9,40 +9,55 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%235474a6'/%3E%3Cstop offset='100%25' stop-color='%23334c72'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23g)'/%3E%3Cpath d='M10 15.5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2.2a2.3 2.3 0 0 0 0 4.6v2.2a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2v-2.2a2.3 2.3 0 0 0 0-4.6v-2.2z' fill='none' stroke='%23f4f7fb' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16.5 20.2l2.3 2.3 4.8-5' fill='none' stroke='%23cfe0f7' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:ital,wght@0,800;1,800;1,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css?v=<?= filemtime('style.css') ?>">
 </head>
 <body>
   <header class="header">
     <div class="header-inner">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#5879ab"/>
-                <stop offset="100%" stop-color="#324a6f"/>
-              </linearGradient>
-              <linearGradient id="logoSheen" x1="0" y1="0" x2="0" y2="20" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <rect width="40" height="40" rx="11" fill="url(#logoGrad)"/>
-            <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10.25" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
-            <rect width="40" height="20" rx="11" fill="url(#logoSheen)"/>
-            <!-- Ticket silhouette -->
-            <path d="M9.5 15a2.2 2.2 0 0 1 2.2-2.2h16.6a2.2 2.2 0 0 1 2.2 2.2v2.1a2.6 2.6 0 0 0 0 5.8V25a2.2 2.2 0 0 1-2.2 2.2H11.7A2.2 2.2 0 0 1 9.5 25v-2.1a2.6 2.6 0 0 0 0-5.8V15Z" fill="#ffffff" fill-opacity="0.12" stroke="#f4f7fb" stroke-width="1.85" stroke-linejoin="round"/>
-            <!-- Checkmark emblem -->
-            <path d="M16.2 20.1l2.5 2.5 5.1-5.2" stroke="#f4f7fb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div>
-          <h1>IT Support Tickets</h1>
-          <p class="brand-subtitle">Track, prioritize, and resolve requests</p>
-        </div>
-      </div>
+      <a href="index.php" class="brand brand-sticker" aria-label="IT Support Tickets Home">
+        <svg class="sticker-logo" viewBox="0 0 216 54" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ITTickets">
+          <defs>
+            <linearGradient id="stickerAccent" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c9dcf5"/>
+              <stop offset="100%" stop-color="#b7d4ee"/>
+            </linearGradient>
+            <linearGradient id="stickerSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="45%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="0.55"/>
+              <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="stickerClip">
+              <text x="108" y="36" text-anchor="middle" font-family="'Poppins', 'Inter', system-ui, sans-serif" font-size="29" font-weight="900" font-style="italic" letter-spacing="-0.8">ITTickets</text>
+            </clipPath>
+          </defs>
+          <g class="sticker-group" transform="rotate(-3.5 108 27)">
+            <!-- Outer soft die-cut halo -->
+            <text x="108" y="36" text-anchor="middle"
+              font-family="'Poppins', 'Inter', system-ui, sans-serif"
+              font-size="29" font-weight="900" font-style="italic" letter-spacing="-0.8"
+              fill="none" stroke="url(#stickerAccent)" stroke-width="15"
+              stroke-linejoin="round" stroke-linecap="round">ITTickets</text>
+            <!-- White sticker border -->
+            <text x="108" y="36" text-anchor="middle"
+              font-family="'Poppins', 'Inter', system-ui, sans-serif"
+              font-size="29" font-weight="900" font-style="italic" letter-spacing="-0.8"
+              fill="none" stroke="#1e293b" stroke-width="10"
+              stroke-linejoin="round" stroke-linecap="round">ITTickets</text>
+            <!-- Main crisp text fill -->
+            <text x="108" y="36" text-anchor="middle"
+              font-family="'Poppins', 'Inter', system-ui, sans-serif"
+              font-size="29" font-weight="900" font-style="italic" letter-spacing="-0.8"
+              fill="#f8fafc">IT<tspan fill="#d6e7fa">Tickets</tspan></text>
+            <!-- Animated glossy sheen sweep -->
+            <rect class="sticker-sheen" x="-80" y="0" width="80" height="54" fill="url(#stickerSheen)" clip-path="url(#stickerClip)"/>
+          </g>
+        </svg>
+        <span class="sticker-badge" aria-hidden="true">IT Support</span>
+      </a>
 
       <div class="header-actions">
         <button type="button" class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Switch theme">
