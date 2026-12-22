@@ -169,18 +169,20 @@ body {
   overflow: visible;
   filter: drop-shadow(0 3px 6px rgba(36, 52, 77, 0.14));
   transform-origin: center;
-  animation: stickerFloat 3.6s ease-in-out infinite;
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
+  will-change: transform;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+.brand-sticker.is-near .sticker-logo {
+  filter: drop-shadow(0 6px 14px rgba(36, 52, 77, 0.22));
 }
 
 .brand-sticker:hover .sticker-logo {
-  animation-play-state: paused;
-  transform: translateY(-2px) rotate(2deg) scale(1.06);
-  filter: drop-shadow(0 6px 12px rgba(36, 52, 77, 0.2));
+  filter: drop-shadow(0 8px 16px rgba(36, 52, 77, 0.26));
 }
 
 .brand-sticker:active .sticker-logo {
-  transform: translateY(0) rotate(-1deg) scale(0.98);
+  transform: translate3d(0, 1px, 0) scale(0.97) !important;
 }
 
 .sticker-sheen {

@@ -347,7 +347,86 @@ function escHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+// ── Magnetic Proximity Logo ───────────────────────────────────────────
+function initMagneticLogo() {
+  const wrap = document.querySelector('.brand-sticker');
+  const logo = document.querySelector('.sticker-logo');
+  if (!wrap || !logo) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const RADIUS = 240; // px distance where the logo starts reacting
+  const MAX_PULL_X = 12;
+  const MAX_PULL_Y = 8;
+  const MAX_ROTATE = 7;
+
+  let targetX = 0, targetY = 0, targetR = 0, targetS = 1;
+  let curX = 0, curY = 0, curR = 0, curS = 1;
+  let rafId = null;
+
+  function tick() {
+    curX += (targetX - curX) * 0.14;
+    curY += (targetY - curY) * 0.14;
+    curR += (targetR - curR) * 0.14;
+    curS += (targetS - curS) * 0.14;
+
+    logo.style.transform =
+      `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) ` +
+      `rotate(${curR.toFixed(2)}deg) scale(${curS.toFixed(3)})`;
+
+    const stillMoving =
+      Math.abs(targetX - curX) > 0.05 ||
+      Math.abs(targetY - curY) > 0.05 ||
+      Math.abs(targetR - curR) > 0.05 ||
+      Math.abs(targetS - curS) > 0.002;
+
+    if (stillMoving) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function startLoop() {
+    if (rafId === null) rafId = requestAnimationFrame(tick);
+  }
+
+  function reset() {
+    targetX = 0;
+    targetY = 0;
+    targetR = 0;
+    targetS = 1;
+    wrap.classList.remove('is-near');
+    startLoop();
+  }
+
+  document.addEventListener('mousemove', e => {
+    const rect = wrap.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = e.clientX - cx;
+    const dy = e.clientY - cy;
+    const dist = Math.hypot(dx, dy);
+
+    if (dist < RADIUS) {
+      const strength = 1 - dist / RADIUS;
+      const eased = strength * strength;
+      targetX = (dx / RADIUS) * MAX_PULL_X * (0.6 + eased);
+      targetY = (dy / RADIUS) * MAX_PULL_Y * (0.6 + eased);
+      targetR = (dx / RADIUS) * MAX_ROTATE * (0.5 + eased);
+      targetS = 1 + eased * 0.08;
+      wrap.classList.add('is-near');
+      startLoop();
+    } else if (wrap.classList.contains('is-near')) {
+      reset();
+    }
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', reset);
+  window.addEventListener('blur', reset);
+}
+
 // ── Init ──────────────────────────────────────────────────────────────
 initTheme();
+initMagneticLogo();
 updateStats();
 applyFilter('all');
