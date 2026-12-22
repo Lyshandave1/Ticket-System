@@ -8,24 +8,24 @@
 }
 
 :root {
-  /* Soft neutral surfaces */
-  --bg:            #f3f5f8;
-  --surface:       #fcfcfd;
-  --surface-alt:   #f7f8fb;
-  --surface-hover: #f2f4f8;
-  --border:        #e3e7ee;
-  --border-strong: #cfd6e2;
+  /* Calm neutral surfaces */
+  --bg:            #f4f6f5;
+  --surface:       #ffffff;
+  --surface-alt:   #f7f9f8;
+  --surface-hover: #f1f5f3;
+  --border:        #e2e8e5;
+  --border-strong: #ccd6d1;
 
-  /* Readable muted text */
-  --text:          #242c37;
-  --text-secondary:#4f5a69;
-  --muted:         #6d7787;
+  /* Crisp readable text */
+  --text:          #18221e;
+  --text-secondary:#4a5852;
+  --muted:         #697872;
 
-  /* Calm slate-blue primary accent */
-  --primary:       #43618e;
-  --primary-hover: #365077;
-  --primary-soft:  #eaf0f7;
-  --primary-ring:  rgba(67, 97, 142, 0.16);
+  /* Fresh calm emerald primary accent */
+  --primary:       #168055;
+  --primary-hover: #126945;
+  --primary-soft:  #e7f6ee;
+  --primary-ring:  rgba(22, 128, 85, 0.16);
 
   /* Desaturated semantic tones (easy on the eyes, AA contrast) */
   --open-fg:       #345f8c;
@@ -67,21 +67,21 @@
 }
 
 [data-theme="dark"] {
-  --bg:            #141820;
-  --surface:       #1b212c;
-  --surface-alt:   #202734;
-  --surface-hover: #252d3c;
-  --border:        #2a3342;
-  --border-strong: #374356;
+  --bg:            #111514;
+  --surface:       #181e1c;
+  --surface-alt:   #1e2623;
+  --surface-hover: #232c29;
+  --border:        #28332f;
+  --border-strong: #34433d;
 
-  --text:          #d8dee8;
-  --text-secondary:#aab4c4;
-  --muted:         #8793a6;
+  --text:          #dce4e1;
+  --text-secondary:#a5b3ae;
+  --muted:         #80918b;
 
-  --primary:       #6d8ec0;
-  --primary-hover: #809fd0;
-  --primary-soft:  rgba(109, 142, 192, 0.16);
-  --primary-ring:  rgba(109, 142, 192, 0.24);
+  --primary:       #34b882;
+  --primary-hover: #47c993;
+  --primary-soft:  rgba(52, 184, 130, 0.14);
+  --primary-ring:  rgba(52, 184, 130, 0.24);
 
   --open-fg:       #8fb4de;
   --open-bg:       rgba(79, 126, 179, 0.16);
