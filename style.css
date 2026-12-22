@@ -318,19 +318,24 @@ body {
 }
 
 .stat-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.82rem;
+  transition: transform var(--tr);
 }
 
-.stat-card.open     .stat-icon { background: var(--open-bg); color: var(--open-fg); }
-.stat-card.pending  .stat-icon { background: var(--prog-bg); color: var(--prog-fg); }
-.stat-card.resolved .stat-icon { background: var(--res-bg);  color: var(--res-fg);  }
-.stat-card.high     .stat-icon { background: var(--high-bg); color: var(--high-fg); }
+.stat-card:hover .stat-icon {
+  transform: scale(1.06);
+}
+
+.stat-card.open     .stat-icon { background: var(--open-bg); color: var(--open-fg); border-color: var(--open-border); }
+.stat-card.pending  .stat-icon { background: var(--prog-bg); color: var(--prog-fg); border-color: var(--prog-border); }
+.stat-card.resolved .stat-icon { background: var(--res-bg);  color: var(--res-fg);  border-color: var(--res-border);  }
+.stat-card.high     .stat-icon { background: var(--high-bg); color: var(--high-fg); border-color: var(--high-border); }
 
 .stat-card .number {
   font-size: 1.9rem;

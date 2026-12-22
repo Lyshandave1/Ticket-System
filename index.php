@@ -77,7 +77,12 @@
       <button type="button" class="stat-card open" data-stat-filter="open" onclick="applyFilter('open')">
         <div class="stat-top">
           <span class="stat-label">Open</span>
-          <span class="stat-icon" aria-hidden="true"><i class="fas fa-folder-open"></i></span>
+          <span class="stat-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+              <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+            </svg>
+          </span>
         </div>
         <p class="number" id="openCount">0</p>
         <span class="stat-hint">Awaiting action</span>
@@ -86,7 +91,12 @@
       <button type="button" class="stat-card pending" data-stat-filter="in-progress" onclick="applyFilter('in-progress')">
         <div class="stat-top">
           <span class="stat-label">In Progress</span>
-          <span class="stat-icon" aria-hidden="true"><i class="fas fa-clock"></i></span>
+          <span class="stat-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+          </span>
         </div>
         <p class="number" id="progressCount">0</p>
         <span class="stat-hint">Currently handled</span>
@@ -95,7 +105,12 @@
       <button type="button" class="stat-card resolved" data-stat-filter="resolved" onclick="applyFilter('resolved')">
         <div class="stat-top">
           <span class="stat-label">Resolved</span>
-          <span class="stat-icon" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
+          <span class="stat-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </span>
         </div>
         <p class="number" id="resolvedCount">0</p>
         <span class="stat-hint">Completed tickets</span>
@@ -104,7 +119,13 @@
       <button type="button" class="stat-card high" data-stat-filter="high" onclick="applyFilter('high')">
         <div class="stat-top">
           <span class="stat-label">High Priority</span>
-          <span class="stat-icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></span>
+          <span class="stat-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </span>
         </div>
         <p class="number" id="highCount">0</p>
         <span class="stat-hint">Needs attention</span>
