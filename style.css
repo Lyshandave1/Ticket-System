@@ -670,18 +670,8 @@ body {
 }
 
 .opt-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
+  display: none;
 }
-
-.opt-dot.dot-open        { background: var(--open-fg); }
-.opt-dot.dot-in-progress { background: var(--prog-fg); }
-.opt-dot.dot-resolved    { background: var(--res-fg); }
-.opt-dot.dot-high        { background: var(--high-fg); }
-.opt-dot.dot-medium      { background: var(--med-fg); }
-.opt-dot.dot-low         { background: var(--low-fg); }
 
 .select-native-hidden {
   position: absolute;
@@ -937,12 +927,7 @@ textarea:focus-visible,
 
 .priority::before,
 .status::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.8;
+  display: none;
 }
 
 .priority.high   { background: var(--high-bg); color: var(--high-fg); border-color: var(--high-border); }
