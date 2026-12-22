@@ -143,13 +143,37 @@
           >
         </div>
 
-        <div class="select-wrap">
-          <select id="sortSelect" onchange="applySort(this.value)" aria-label="Sort tickets">
-            <option value="id-desc">Newest First</option>
-            <option value="id-asc">Oldest First</option>
-            <option value="priority">By Priority</option>
-          </select>
-          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        <div class="custom-select" id="sortDropdown">
+          <button
+            type="button"
+            class="custom-select-trigger"
+            id="sortTrigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-label="Sort tickets"
+            onclick="toggleSortMenu(event)"
+          >
+            <i class="fas fa-arrow-down-wide-short sort-lead-icon" aria-hidden="true"></i>
+            <span id="sortLabel">Newest First</span>
+            <i class="fas fa-chevron-down sort-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="custom-select-menu" id="sortMenu" role="listbox" aria-label="Sort options">
+            <button type="button" class="custom-option active" role="option" aria-selected="true" data-value="id-desc" onclick="selectSortOption('id-desc', 'Newest First')">
+              <i class="fas fa-clock opt-icon" aria-hidden="true"></i>
+              <span>Newest First</span>
+              <i class="fas fa-check opt-check" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="custom-option" role="option" aria-selected="false" data-value="id-asc" onclick="selectSortOption('id-asc', 'Oldest First')">
+              <i class="fas fa-history opt-icon" aria-hidden="true"></i>
+              <span>Oldest First</span>
+              <i class="fas fa-check opt-check" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="custom-option" role="option" aria-selected="false" data-value="priority" onclick="selectSortOption('priority', 'By Priority')">
+              <i class="fas fa-flag opt-icon" aria-hidden="true"></i>
+              <span>By Priority</span>
+              <i class="fas fa-check opt-check" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
       </div>
     </section>

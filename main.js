@@ -176,6 +176,33 @@ function applySort(sort) {
   applyAll();
 }
 
+function toggleSortMenu(e) {
+  e.stopPropagation();
+  const dd = document.getElementById('sortDropdown');
+  const trigger = document.getElementById('sortTrigger');
+  const isOpen = dd.classList.toggle('open');
+  trigger.setAttribute('aria-expanded', String(isOpen));
+}
+
+function closeSortMenu() {
+  const dd = document.getElementById('sortDropdown');
+  const trigger = document.getElementById('sortTrigger');
+  if (!dd || !trigger) return;
+  dd.classList.remove('open');
+  trigger.setAttribute('aria-expanded', 'false');
+}
+
+function selectSortOption(value, label) {
+  document.getElementById('sortLabel').textContent = label;
+  document.querySelectorAll('#sortMenu .custom-option').forEach(opt => {
+    const active = opt.dataset.value === value;
+    opt.classList.toggle('active', active);
+    opt.setAttribute('aria-selected', String(active));
+  });
+  closeSortMenu();
+  applySort(value);
+}
+
 function applySearch(value) {
   searchQuery = String(value || '').trim().toLowerCase();
   applyAll();
@@ -326,8 +353,13 @@ document.getElementById('newTicketModal').addEventListener('click', e => {
 document.getElementById('detailModal').addEventListener('click', e => {
   if (e.target === e.currentTarget) closeDetailModal();
 });
+document.addEventListener('click', e => {
+  const dd = document.getElementById('sortDropdown');
+  if (dd && !dd.contains(e.target)) closeSortMenu();
+});
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    closeSortMenu();
     closeModal();
     closeDetailModal();
   }

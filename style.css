@@ -497,6 +497,142 @@ body {
   pointer-events: none;
 }
 
+/* ── Modern Custom Sort Dropdown ───────────────────── */
+.custom-select {
+  position: relative;
+}
+
+.custom-select-trigger {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--tr), box-shadow var(--tr), background var(--tr);
+  white-space: nowrap;
+}
+
+.custom-select-trigger:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.custom-select.open .custom-select-trigger {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+.sort-lead-icon {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.sort-chevron {
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin-left: 2px;
+  transition: transform 0.2s ease;
+}
+
+.custom-select.open .sort-chevron {
+  transform: rotate(180deg);
+  color: var(--primary);
+}
+
+.custom-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 184px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(16, 24, 20, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+
+[data-theme="dark"] .custom-select-menu {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+}
+
+.custom-select.open .custom-select-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.custom-option {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 9px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  transition: background var(--tr), color var(--tr);
+}
+
+.custom-option:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.custom-option .opt-icon {
+  width: 15px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.custom-option .opt-check {
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: var(--primary);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.custom-option.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.custom-option.active .opt-icon {
+  color: var(--primary);
+}
+
+.custom-option.active .opt-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
 /* ── Buttons ───────────────────────────────────────── */
 .btn {
   padding: 9px 16px;
