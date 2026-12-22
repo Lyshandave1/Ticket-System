@@ -665,9 +665,28 @@ function closeAllCustomSelects() {
 
 document.addEventListener('click', () => closeAllCustomSelects());
 
+// ── Basic Source-View / DevTools Deterrent ────────────────────────────
+function initViewProtection() {
+  document.addEventListener('contextmenu', e => e.preventDefault());
+
+  document.addEventListener('keydown', e => {
+    const key = e.key.toLowerCase();
+    const blocked =
+      e.key === 'F12' ||
+      (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
+      (e.ctrlKey && (key === 'u' || key === 's'));
+
+    if (blocked) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  });
+}
+
 // ── Init ──────────────────────────────────────────────────────────────
 initTheme();
 initCustomSelects();
 initMagneticLogo();
+initViewProtection();
 updateStats();
 applyFilter('all');
