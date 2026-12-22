@@ -56,7 +56,6 @@
             <rect class="sticker-sheen" x="-80" y="0" width="80" height="54" fill="url(#stickerSheen)" clip-path="url(#stickerClip)"/>
           </g>
         </svg>
-        <span class="sticker-badge" aria-hidden="true">IT Support</span>
       </a>
 
       <div class="header-actions">

@@ -189,17 +189,6 @@ body {
   animation: sheenSweep 4.8s ease-in-out infinite;
 }
 
-.sticker-badge {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--primary);
-  background: var(--primary-soft);
-  border: 1px solid var(--open-border);
-  padding: 3px 9px;
-  border-radius: 999px;
-  letter-spacing: 0.01em;
-}
-
 @keyframes stickerFloat {
   0%, 100% {
     transform: translateY(0) rotate(0deg);
@@ -1040,10 +1029,6 @@ textarea:focus-visible,
 @media (max-width: 600px) {
   .header-inner {
     padding: 12px 16px;
-  }
-
-  .sticker-badge {
-    display: none;
   }
 
   .sticker-logo {
