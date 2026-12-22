@@ -426,6 +426,8 @@ body {
   position: relative;
   display: flex;
   align-items: center;
+  flex: 1;
+  min-width: 180px;
 }
 
 .search-box i {
@@ -437,7 +439,7 @@ body {
 }
 
 .search-box input {
-  width: 230px;
+  width: 100%;
   padding: 9px 12px 9px 34px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
