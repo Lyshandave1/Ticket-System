@@ -1294,12 +1294,21 @@ textarea:focus-visible,
   }
 
   .sticker-logo {
-    width: 148px;
-    height: 38px;
+    width: 132px;
+    height: 34px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-actions .btn-primary {
+    padding: 8px 12px;
+    font-size: 0.82rem;
   }
 
   .container {
-    padding: 18px 14px 36px;
+    padding: 16px 12px 32px;
   }
 
   .stats-bar {
@@ -1318,6 +1327,13 @@ textarea:focus-visible,
   .filter-tabs {
     overflow-x: auto;
     flex-wrap: nowrap;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .filter-tab {
@@ -1325,8 +1341,24 @@ textarea:focus-visible,
   }
 
   .toolbar-controls {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .custom-select {
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+
+  .custom-select-trigger {
+    padding: 0 10px;
+    font-size: 0.82rem;
   }
 
   .select-wrap,
