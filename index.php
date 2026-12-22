@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="IT Support Ticket Management System">
   <meta name="robots" content="noindex">
-  <title>IT Ticket System | Lyshan Dave</title>
+  <title>IT Ticket</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2334d399'/%3E%3Cstop offset='55%25' stop-color='%2322c55e'/%3E%3Cstop offset='100%25' stop-color='%2314b8a6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cg transform='rotate(-5 32 32)'%3E%3Ctext x='31' y='44' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-size='32' font-weight='900' font-style='italic' fill='none' stroke='%23111827' stroke-width='11' stroke-linejoin='round'%3EIT%3C/text%3E%3Ctext x='31' y='44' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-size='32' font-weight='900' font-style='italic' fill='%23ffffff'%3EIT%3C/text%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
