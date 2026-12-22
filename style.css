@@ -696,38 +696,38 @@ body {
 }
 
 /* ── Confirm Delete Modal ──────────────────────────── */
-.modal-confirm {
-  max-width: 400px;
+.modal-content.modal-confirm {
+  max-width: 360px;
   text-align: center;
-  padding: 28px 24px 24px;
+  padding: 24px 22px 20px;
 }
 
 .confirm-icon {
-  width: 50px;
-  height: 50px;
-  margin: 0 auto 14px;
-  border-radius: 14px;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 12px;
+  border-radius: 12px;
   background: var(--high-bg);
   color: var(--high-fg);
   border: 1px solid var(--high-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
 }
 
-.modal-confirm h2 {
-  font-size: 1.08rem;
+.modal-content.modal-confirm h2 {
+  font-size: 1.05rem;
   font-weight: 600;
   color: var(--text);
   margin-bottom: 6px;
 }
 
 .confirm-desc {
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   color: var(--text-secondary);
   line-height: 1.5;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .confirm-desc strong {
@@ -738,7 +738,7 @@ body {
 .confirm-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
 }
 
 .icon-btn {
