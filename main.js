@@ -319,13 +319,30 @@ function saveTicketUpdate(e) {
 
 function deleteCurrentTicket() {
   const id = document.getElementById('detailTicketId').value;
+  const ticket = tickets.find(t => t.id === id);
+  if (!ticket) return;
+
+  document.getElementById('confirmTicketLabel').textContent = `${ticket.id} (${ticket.title})`;
+  document.getElementById('confirmDeleteModal').classList.add('active');
+}
+
+function closeConfirmDeleteModal() {
+  document.getElementById('confirmDeleteModal').classList.remove('active');
+}
+
+function confirmDeleteTicket() {
+  const id = document.getElementById('detailTicketId').value;
   const idx = tickets.findIndex(t => t.id === id);
-  if (idx === -1) return;
+  if (idx === -1) {
+    closeConfirmDeleteModal();
+    return;
+  }
 
   tickets.splice(idx, 1);
   saveTickets();
   updateStats();
   applyAll();
+  closeConfirmDeleteModal();
   closeDetailModal();
   showToast(`Deleted ticket ${id}`);
 }
@@ -353,12 +370,20 @@ document.getElementById('newTicketModal').addEventListener('click', e => {
 document.getElementById('detailModal').addEventListener('click', e => {
   if (e.target === e.currentTarget) closeDetailModal();
 });
+document.getElementById('confirmDeleteModal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeConfirmDeleteModal();
+});
 document.addEventListener('click', e => {
   const dd = document.getElementById('sortDropdown');
   if (dd && !dd.contains(e.target)) closeSortMenu();
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    const confirmModal = document.getElementById('confirmDeleteModal');
+    if (confirmModal && confirmModal.classList.contains('active')) {
+      closeConfirmDeleteModal();
+      return;
+    }
     closeSortMenu();
     closeModal();
     closeDetailModal();

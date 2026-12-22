@@ -352,6 +352,26 @@
     </div>
   </div>
 
+  <!-- Confirm Delete Modal -->
+  <div class="modal" id="confirmDeleteModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmDeleteTitle" aria-describedby="confirmDeleteDesc">
+    <div class="modal-content modal-confirm">
+      <div class="confirm-icon" aria-hidden="true">
+        <i class="fas fa-trash-alt"></i>
+      </div>
+      <h2 id="confirmDeleteTitle">Delete this ticket?</h2>
+      <p id="confirmDeleteDesc" class="confirm-desc">
+        Are you sure you want to delete <strong id="confirmTicketLabel"></strong>? This action cannot be undone.
+      </p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeConfirmDeleteModal()">Cancel</button>
+        <button type="button" class="btn btn-danger" onclick="confirmDeleteTicket()">
+          <i class="fas fa-trash-alt" aria-hidden="true"></i>
+          <span>Delete Ticket</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 
