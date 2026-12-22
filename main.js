@@ -344,7 +344,6 @@ function confirmDeleteTicket() {
   applyAll();
   closeConfirmDeleteModal();
   closeDetailModal();
-  showToast(`Deleted ticket ${id}`);
 }
 
 // ── Toast ─────────────────────────────────────────────────────────────
