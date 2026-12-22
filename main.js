@@ -253,6 +253,7 @@ function openModal() {
 function closeModal() {
   document.getElementById('newTicketModal').classList.remove('active');
   document.getElementById('ticketForm').reset();
+  document.querySelectorAll('#ticketForm select').forEach(syncCustomSelect);
 }
 
 function createTicket(e) {
@@ -291,6 +292,10 @@ function openDetailModal(id) {
   document.getElementById('detailStatus').value      = ticket.status;
   document.getElementById('detailPriority').value    = ticket.priority;
   document.getElementById('detailAssignee').value    = ticket.assigned;
+
+  syncCustomSelect(document.getElementById('detailStatus'));
+  syncCustomSelect(document.getElementById('detailPriority'));
+  syncCustomSelect(document.getElementById('detailAssignee'));
 
   document.getElementById('detailModal').classList.add('active');
   document.getElementById('detailStatus').focus();
@@ -481,8 +486,135 @@ function initMagneticLogo() {
   window.addEventListener('blur', reset);
 }
 
+// ── Reusable Modern Custom Selects (Modals) ───────────────────────────
+const DOT_VALUES = new Set(['open', 'in-progress', 'resolved', 'high', 'medium', 'low']);
+
+function initCustomSelects() {
+  document.querySelectorAll('.select-wrap select').forEach(select => {
+    if (select.dataset.enhanced === 'true') return;
+    select.dataset.enhanced = 'true';
+
+    const wrap = select.closest('.select-wrap');
+    const oldChevron = wrap.querySelector('i');
+    if (oldChevron) oldChevron.remove();
+
+    select.classList.add('select-native-hidden');
+    select.setAttribute('tabindex', '-1');
+    select.setAttribute('aria-hidden', 'true');
+
+    const container = document.createElement('div');
+    container.className = 'custom-select full';
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'custom-select-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+
+    const triggerText = document.createElement('span');
+    triggerText.className = 'trigger-text';
+
+    const chevron = document.createElement('i');
+    chevron.className = 'fas fa-chevron-down sort-chevron';
+    chevron.setAttribute('aria-hidden', 'true');
+
+    trigger.appendChild(triggerText);
+    trigger.appendChild(chevron);
+
+    const menu = document.createElement('div');
+    menu.className = 'custom-select-menu';
+    menu.setAttribute('role', 'listbox');
+
+    Array.from(select.options).forEach(opt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'custom-option';
+      btn.setAttribute('role', 'option');
+      btn.dataset.value = opt.value;
+
+      if (DOT_VALUES.has(opt.value)) {
+        const dot = document.createElement('span');
+        dot.className = `opt-dot dot-${opt.value}`;
+        dot.setAttribute('aria-hidden', 'true');
+        btn.appendChild(dot);
+      }
+
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = opt.textContent;
+      btn.appendChild(labelSpan);
+
+      const check = document.createElement('i');
+      check.className = 'fas fa-check opt-check';
+      check.setAttribute('aria-hidden', 'true');
+      btn.appendChild(check);
+
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        select.value = opt.value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        syncCustomSelect(select);
+        closeAllCustomSelects();
+      });
+
+      menu.appendChild(btn);
+    });
+
+    trigger.addEventListener('click', e => {
+      e.stopPropagation();
+      const willOpen = !container.classList.contains('open');
+      closeAllCustomSelects();
+      if (willOpen) {
+        container.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    container.appendChild(trigger);
+    container.appendChild(menu);
+    wrap.appendChild(container);
+    select._customContainer = container;
+    syncCustomSelect(select);
+  });
+}
+
+function syncCustomSelect(select) {
+  if (!select || !select._customContainer) return;
+  const container = select._customContainer;
+  const triggerText = container.querySelector('.trigger-text');
+  const selectedOpt = select.options[select.selectedIndex] || select.options[0];
+  if (!selectedOpt) return;
+
+  triggerText.innerHTML = '';
+  if (DOT_VALUES.has(selectedOpt.value)) {
+    const dot = document.createElement('span');
+    dot.className = `opt-dot dot-${selectedOpt.value}`;
+    dot.setAttribute('aria-hidden', 'true');
+    triggerText.appendChild(dot);
+  }
+  const span = document.createElement('span');
+  span.textContent = selectedOpt.textContent;
+  triggerText.appendChild(span);
+
+  container.querySelectorAll('.custom-option').forEach(btn => {
+    const isActive = btn.dataset.value === selectedOpt.value;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-selected', String(isActive));
+  });
+}
+
+function closeAllCustomSelects() {
+  document.querySelectorAll('.custom-select.open').forEach(el => {
+    el.classList.remove('open');
+    const trig = el.querySelector('.custom-select-trigger');
+    if (trig) trig.setAttribute('aria-expanded', 'false');
+  });
+}
+
+document.addEventListener('click', () => closeAllCustomSelects());
+
 // ── Init ──────────────────────────────────────────────────────────────
 initTheme();
+initCustomSelects();
 initMagneticLogo();
 updateStats();
 applyFilter('all');
