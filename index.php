@@ -345,7 +345,6 @@
             <span>Delete</span>
           </button>
           <div class="modal-actions-right">
-            <button type="button" class="btn btn-secondary" onclick="closeDetailModal()">Close</button>
             <button type="submit" class="btn btn-primary">Save Changes</button>
           </div>
         </div>
