@@ -29,13 +29,49 @@ let activeFilter = 'all';
 let activeSort   = 'id-desc';
 let searchQuery  = '';
 
+// ── Security Allow-Lists & Rate Limiting ──────────────────────────────
+const ALLOWED_PRIORITIES = new Set(['low', 'medium', 'high']);
+const ALLOWED_STATUSES   = new Set(['open', 'in-progress', 'resolved']);
+const ALLOWED_CATEGORIES = new Set(['hardware', 'software', 'network', 'access', 'other']);
+const ALLOWED_ASSIGNEES  = new Set(Object.keys(ASSIGNEES));
+const CREATE_COOLDOWN_MS = 1500;
+let lastCreateAt = 0;
+
+function cleanText(val, maxLen) {
+  return String(val ?? '')
+    .replace(/[\u0000-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, maxLen);
+}
+
+function sanitizeTicket(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const idNum = parseTicketId(raw.id);
+  const title = cleanText(raw.title, 120);
+  const desc  = cleanText(raw.desc, 500);
+  if (!idNum || !title || !desc) return null;
+
+  return {
+    id:        '#' + idNum,
+    title,
+    desc,
+    requester: cleanText(raw.requester, 60) || 'guest',
+    category:  ALLOWED_CATEGORIES.has(raw.category) ? raw.category : 'other',
+    priority:  ALLOWED_PRIORITIES.has(raw.priority) ? raw.priority : 'medium',
+    status:    ALLOWED_STATUSES.has(raw.status)     ? raw.status   : 'open',
+    assigned:  ALLOWED_ASSIGNEES.has(raw.assigned)  ? raw.assigned : 'LT',
+  };
+}
+
 // ── Persistence ───────────────────────────────────────────────────────
 function loadTickets() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return parsed;
+      if (Array.isArray(parsed)) {
+        return parsed.map(sanitizeTicket).filter(Boolean);
+      }
     }
   } catch (_) {
     // Ignore storage access errors
@@ -258,24 +294,37 @@ function closeModal() {
 
 function createTicket(e) {
   e.preventDefault();
+  const now = Date.now();
+  if (now - lastCreateAt < CREATE_COOLDOWN_MS) {
+    showToast('Please wait a moment before creating another ticket');
+    return;
+  }
+
   const form = e.target;
-  const newTicket = {
-    id:        '#' + nextId++,
-    title:     form.title.value.trim(),
-    desc:      form.description.value.trim(),
-    requester: form.requester.value.trim() || 'guest',
+  const candidate = sanitizeTicket({
+    id:        '#' + nextId,
+    title:     form.title.value,
+    desc:      form.description.value,
+    requester: form.requester.value || 'guest',
     category:  form.category.value,
     priority:  form.priority.value,
     status:    'open',
     assigned:  form.assignee.value,
-  };
+  });
 
-  tickets.unshift(newTicket);
+  if (!candidate) {
+    showToast('Please enter a valid title and description');
+    return;
+  }
+
+  nextId++;
+  lastCreateAt = now;
+  tickets.unshift(candidate);
   saveTickets();
   updateStats();
   applyAll();
   closeModal();
-  showToast(`Ticket ${newTicket.id} created`);
+  showToast(`Ticket ${candidate.id} created`);
 }
 
 // ── Detail Modal ──────────────────────────────────────────────────────
@@ -311,9 +360,13 @@ function saveTicketUpdate(e) {
   const ticket = tickets.find(t => t.id === id);
   if (!ticket) return;
 
-  ticket.status   = document.getElementById('detailStatus').value;
-  ticket.priority = document.getElementById('detailPriority').value;
-  ticket.assigned = document.getElementById('detailAssignee').value;
+  const nextStatus   = document.getElementById('detailStatus').value;
+  const nextPriority = document.getElementById('detailPriority').value;
+  const nextAssignee = document.getElementById('detailAssignee').value;
+
+  ticket.status   = ALLOWED_STATUSES.has(nextStatus)     ? nextStatus   : ticket.status;
+  ticket.priority = ALLOWED_PRIORITIES.has(nextPriority) ? nextPriority : ticket.priority;
+  ticket.assigned = ALLOWED_ASSIGNEES.has(nextAssignee)  ? nextAssignee : ticket.assigned;
 
   saveTickets();
   updateStats();
